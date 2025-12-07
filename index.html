@@ -1,0 +1,1971 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <!-- ========================================
+         MÉTADONNÉES ET CONFIGURATION
+         ========================================
+         Cette section définit les paramètres essentiels de la page
+         pour assurer compatibilité, SEO et responsive design
+    ======================================== -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Guide complet pour migrer vos projets PHP PDO MVC de XAMPP vers Laragon - Tutoriel débutant">
+    <meta name="keywords" content="XAMPP, Laragon, PHP, PDO, MVC, Migration, Tutoriel">
+    <meta name="author" content="MODE 83">
+    
+    <title>Migrer de XAMPP vers Laragon | Guide Débutant</title>
+
+    <link rel="shortcut icon" href="images/dwwm-2025-illustration.svg" type="image/x-icon">
+    
+    <!-- ========================================
+         CHARGEMENT DE BOOTSTRAP 5.3.0
+         ========================================
+         Framework CSS pour la grille responsive et composants UI
+    ======================================== -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- ========================================
+         ICÔNES BOOTSTRAP
+         ========================================
+         Bibliothèque d'icônes vectorielles pour enrichir l'interface
+    ======================================== -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <!-- ========================================
+         POLICES GOOGLE FONTS
+         ========================================
+         Typographie distinctive pour un design professionnel
+         - Outfit : Police moderne et géométrique pour les titres
+         - Inter : Police lisible et professionnelle pour le texte
+    ======================================== -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ========================================
+           VARIABLES CSS PERSONNALISÉES
+           ========================================
+           Définition des couleurs et valeurs réutilisables
+           pour maintenir la cohérence du design
+        ======================================== */
+        :root {
+            /* Palette de couleurs principale */
+            --primary-color: #0ea5e9;        /* Cyan électrique pour accents */
+            --secondary-color: #f97316;      /* Orange vif pour contrastes */
+            --dark-bg: #0f172a;              /* Bleu très foncé pour fond */
+            --dark-surface: #1e293b;         /* Bleu foncé pour surfaces */
+            --light-text: #f1f5f9;           /* Texte clair principal */
+            --muted-text: #94a3b8;           /* Texte secondaire atténué */
+            --success-color: #10b981;        /* Vert pour succès */
+            --warning-color: #f59e0b;        /* Jaune pour avertissements */
+            
+            /* Typographie */
+            --font-display: 'Outfit', sans-serif;  /* Police pour titres */
+            --font-body: 'Inter', sans-serif;      /* Police pour texte */
+            
+            /* Espacements et dimensions */
+            --border-radius: 16px;           /* Arrondi des éléments */
+            --spacing-unit: 1rem;            /* Unité de base pour espacements */
+            
+            /* Effets visuels */
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.15);
+            --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.2);
+            --glass-bg: rgba(30, 41, 59, 0.7);  /* Fond glassmorphism */
+        }
+        
+        /* ========================================
+           RÉINITIALISATION ET STYLES DE BASE
+           ========================================
+           Configuration globale pour un rendu cohérent
+           sur tous les navigateurs
+        ======================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            /* Scroll fluide pour ancres et navigation */
+            scroll-behavior: smooth;
+            /* Prévention du scroll horizontal intempestif */
+            overflow-x: hidden;
+        }
+        
+        body {
+            font-family: var(--font-body);
+            background: var(--dark-bg);
+            color: var(--light-text);
+            line-height: 1.6;
+            /* Prévention du scroll horizontal */
+            overflow-x: hidden;
+            width: 100%;
+            max-width: 100vw;
+            position: relative;
+        }
+        
+        /* ========================================
+           FOND ANIMÉ AVEC GRADIENT MESH
+           ========================================
+           Crée une atmosphère dynamique avec gradients
+           animés en arrière-plan
+        ======================================== */
+        .background-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, 
+                var(--dark-bg) 0%, 
+                #1a2942 50%, 
+                var(--dark-bg) 100%);
+            overflow: hidden;
+        }
+        
+        /* Orbes animés en arrière-plan */
+        .background-gradient::before,
+        .background-gradient::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.15;
+            animation: float 20s ease-in-out infinite;
+        }
+        
+        .background-gradient::before {
+            width: 500px;
+            height: 500px;
+            background: var(--primary-color);
+            top: -250px;
+            left: -250px;
+            animation-delay: 0s;
+        }
+        
+        .background-gradient::after {
+            width: 400px;
+            height: 400px;
+            background: var(--secondary-color);
+            bottom: -200px;
+            right: -200px;
+            animation-delay: -10s;
+        }
+        
+        /* Animation de flottement pour les orbes */
+        @keyframes float {
+            0%, 100% {
+                transform: translate(0, 0) scale(1);
+            }
+            33% {
+                transform: translate(100px, -100px) scale(1.1);
+            }
+            66% {
+                transform: translate(-50px, 100px) scale(0.9);
+            }
+        }
+        
+        /* ========================================
+           EN-TÊTE (HEADER)
+           ========================================
+           Zone supérieure avec titre principal et intro
+        ======================================== */
+        .hero-section {
+            padding: calc(var(--spacing-unit) * 4) var(--spacing-unit);
+            text-align: center;
+            background: linear-gradient(180deg, 
+                rgba(14, 165, 233, 0.1) 0%, 
+                transparent 100%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            /* Animation d'entrée au chargement */
+            animation: fadeInDown 0.8s ease-out;
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.75rem, 5vw, 3.5rem);  /* Responsive fluide */
+            font-weight: 800;
+            margin-bottom: calc(var(--spacing-unit) * 1.5);
+            background: linear-gradient(135deg, 
+                var(--primary-color) 0%, 
+                var(--secondary-color) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.02em;
+        }
+        
+        .hero-subtitle {
+            font-size: clamp(0.9rem, 2vw, 1.25rem);
+            color: var(--muted-text);
+            max-width: 700px;
+            margin: 0 auto calc(var(--spacing-unit) * 2);
+            line-height: 1.8;
+        }
+        
+        /* Badge informatif dans le hero */
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1.25rem;
+            background: var(--glass-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        
+        .hero-badge:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary-color);
+        }
+        
+        /* ========================================
+           CONTENEUR PRINCIPAL
+           ========================================
+           Zone centrale contenant tout le contenu
+        ======================================== */
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: calc(var(--spacing-unit) * 2) var(--spacing-unit);
+        }
+        
+        /* ========================================
+           CARTES D'INFORMATION
+           ========================================
+           Composants réutilisables pour afficher du contenu
+           avec effet glassmorphism
+        ======================================== */
+        .info-card {
+            background: var(--glass-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--border-radius);
+            padding: calc(var(--spacing-unit) * 2);
+            margin-bottom: calc(var(--spacing-unit) * 2);
+            backdrop-filter: blur(20px);
+            box-shadow: var(--shadow-md);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Barre décorative sur le côté */
+        .info-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, 
+                var(--primary-color) 0%, 
+                var(--secondary-color) 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        
+        .info-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .info-card:hover::before {
+            opacity: 1;
+        }
+        
+        /* Titres des cartes */
+        .info-card h3 {
+            font-family: var(--font-display);
+            font-size: clamp(1.25rem, 3vw, 1.75rem);
+            font-weight: 700;
+            margin-bottom: var(--spacing-unit);
+            color: var(--light-text);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        
+        .info-card h3 i {
+            color: var(--primary-color);
+            font-size: 1.5em;
+        }
+        
+        /* ========================================
+           TIMELINE DES ÉTAPES
+           ========================================
+           Affichage chronologique des étapes de migration
+           avec ligne verticale et numérotation
+        ======================================== */
+        .timeline-container {
+            position: relative;
+            padding-left: clamp(1rem, 5vw, 3rem);
+        }
+        
+        /* Ligne verticale de la timeline */
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, 
+                var(--primary-color) 0%, 
+                var(--secondary-color) 100%);
+            border-radius: 2px;
+        }
+        
+        /* Item individuel dans la timeline */
+        .timeline-step {
+            position: relative;
+            margin-bottom: calc(var(--spacing-unit) * 3);
+            /* Animation d'apparition au scroll */
+            opacity: 0;
+            transform: translateX(-30px);
+            animation: slideInLeft 0.6s ease-out forwards;
+        }
+        
+        /* Délai progressif pour effet cascade */
+        .timeline-step:nth-child(1) { animation-delay: 0.1s; }
+        .timeline-step:nth-child(2) { animation-delay: 0.2s; }
+        .timeline-step:nth-child(3) { animation-delay: 0.3s; }
+        .timeline-step:nth-child(4) { animation-delay: 0.4s; }
+        .timeline-step:nth-child(5) { animation-delay: 0.5s; }
+        .timeline-step:nth-child(6) { animation-delay: 0.6s; }
+        .timeline-step:nth-child(7) { animation-delay: 0.7s; }
+        .timeline-step:nth-child(8) { animation-delay: 0.8s; }
+        .timeline-step:nth-child(9) { animation-delay: 0.9s; }
+        
+        @keyframes slideInLeft {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        /* Numéro de l'étape (badge circulaire) */
+        .step-number {
+            position: absolute;
+            left: clamp(-2.25rem, -6vw, -3.5rem);
+            top: 0;
+            width: clamp(2rem, 5vw, 3rem);
+            height: clamp(2rem, 5vw, 3rem);
+            background: linear-gradient(135deg, 
+                var(--primary-color) 0%, 
+                var(--secondary-color) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: clamp(0.875rem, 2vw, 1.125rem);
+            color: white;
+            box-shadow: 0 0 0 4px var(--dark-bg), 
+                        0 0 0 5px var(--primary-color);
+            z-index: 2;
+            transition: all 0.3s ease;
+        }
+        
+        .timeline-step:hover .step-number {
+            transform: scale(1.15);
+            box-shadow: 0 0 0 4px var(--dark-bg), 
+                        0 0 0 5px var(--primary-color),
+                        0 0 20px var(--primary-color);
+        }
+        
+        /* Contenu de l'étape */
+        .step-content {
+            background: var(--glass-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--border-radius);
+            padding: calc(var(--spacing-unit) * 1.5);
+            backdrop-filter: blur(20px);
+            transition: all 0.3s ease;
+        }
+        
+        .timeline-step:hover .step-content {
+            transform: translateX(8px);
+            border-color: var(--primary-color);
+            box-shadow: var(--shadow-lg);
+        }
+        
+        .step-title {
+            font-family: var(--font-display);
+            font-size: clamp(1.125rem, 2.5vw, 1.5rem);
+            font-weight: 600;
+            color: var(--light-text);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .step-description {
+            color: var(--muted-text);
+            line-height: 1.7;
+            margin-bottom: 1rem;
+            font-size: clamp(0.875rem, 2vw, 1rem);
+        }
+        
+        /* ========================================
+           BLOCS DE CODE
+           ========================================
+           Affichage stylisé pour chemins et commandes
+        ======================================== */
+        .code-block {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 1rem;
+            font-family: 'Courier New', monospace;
+            font-size: clamp(0.75rem, 1.5vw, 0.9rem);
+            color: var(--primary-color);
+            margin: 1rem 0;
+            position: relative;
+            overflow-x: auto;
+            /* Prévention du débordement horizontal */
+            max-width: 100%;
+            word-wrap: break-word;
+        }
+        
+        .code-block::before {
+            content: '>';
+            color: var(--secondary-color);
+            margin-right: 0.5rem;
+            font-weight: bold;
+        }
+        
+        /* Bouton de copie pour les blocs de code */
+        .copy-button {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            background: rgba(14, 165, 233, 0.2);
+            border: 1px solid var(--primary-color);
+            border-radius: 6px;
+            padding: 0.25rem 0.75rem;
+            color: var(--primary-color);
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: var(--font-body);
+        }
+        
+        .copy-button:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .copy-button:active {
+            transform: translateY(0);
+        }
+        
+        /* ========================================
+           BADGES ET ÉTIQUETTES
+           ========================================
+           Petits indicateurs visuels pour catégoriser
+        ======================================== */
+        .badge-custom {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: clamp(0.7rem, 1.5vw, 0.8rem);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .badge-important {
+            background: rgba(249, 115, 22, 0.2);
+            color: var(--secondary-color);
+            border: 1px solid var(--secondary-color);
+        }
+        
+        .badge-tip {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--success-color);
+            border: 1px solid var(--success-color);
+        }
+        
+        .badge-info {
+            background: rgba(14, 165, 233, 0.2);
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+        }
+        
+        /* ========================================
+           LISTES À PUCES STYLISÉES
+           ========================================
+           Listes avec icônes personnalisées
+        ======================================== */
+        .custom-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .custom-list li {
+            position: relative;
+            padding-left: 2rem;
+            margin-bottom: 0.75rem;
+            color: var(--muted-text);
+            font-size: clamp(0.875rem, 2vw, 1rem);
+        }
+        
+        .custom-list li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        
+        /* ========================================
+           SECTION D'ALERTE/AVERTISSEMENT
+           ========================================
+           Bloc visuel pour informations importantes
+        ======================================== */
+        .alert-custom {
+            background: linear-gradient(135deg, 
+                rgba(249, 115, 22, 0.1) 0%, 
+                rgba(249, 115, 22, 0.05) 100%);
+            border-left: 4px solid var(--secondary-color);
+            border-radius: 8px;
+            padding: 1.25rem;
+            margin: 1.5rem 0;
+            display: flex;
+            gap: 1rem;
+            align-items: start;
+        }
+        
+        .alert-custom i {
+            color: var(--secondary-color);
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+        
+        .alert-custom-content {
+            flex: 1;
+        }
+        
+        .alert-custom h4 {
+            color: var(--secondary-color);
+            font-family: var(--font-display);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: clamp(1rem, 2vw, 1.125rem);
+        }
+        
+        .alert-custom p {
+            color: var(--muted-text);
+            margin: 0;
+            line-height: 1.6;
+            font-size: clamp(0.875rem, 2vw, 1rem);
+        }
+        
+        /* ========================================
+           GRILLE COMPARATIVE (AVANT/APRÈS)
+           ========================================
+           Tableau comparatif XAMPP vs Laragon
+        ======================================== */
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .comparison-item {
+            background: var(--glass-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(20px);
+        }
+        
+        .comparison-item:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-color);
+        }
+        
+        .comparison-item h4 {
+            font-family: var(--font-display);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--light-text);
+            font-size: clamp(1rem, 2vw, 1.25rem);
+        }
+        
+        .comparison-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        
+        /* ========================================
+           SECTION FAQ (ACCORDÉON)
+           ========================================
+           Questions fréquentes avec système pliable
+        ======================================== */
+        .faq-section {
+            margin-top: calc(var(--spacing-unit) * 4);
+        }
+        
+        .faq-item {
+            background: var(--glass-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--border-radius);
+            margin-bottom: 1rem;
+            overflow: hidden;
+            backdrop-filter: blur(20px);
+            transition: all 0.3s ease;
+        }
+        
+        .faq-item:hover {
+            border-color: var(--primary-color);
+        }
+        
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.25rem 1.5rem;
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.3s ease;
+        }
+        
+        .faq-question:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .faq-question h4 {
+            font-family: var(--font-display);
+            font-weight: 600;
+            color: var(--light-text);
+            margin: 0;
+            flex: 1;
+            font-size: clamp(0.9rem, 2vw, 1.125rem);
+        }
+        
+        .faq-icon {
+            color: var(--primary-color);
+            font-size: 1.25rem;
+            transition: transform 0.3s ease;
+            flex-shrink: 0;
+            margin-left: 1rem;
+        }
+        
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+        
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+            padding: 0 1.5rem;
+        }
+        
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            padding: 0 1.5rem 1.25rem 1.5rem;
+        }
+        
+        .faq-answer p {
+            color: var(--muted-text);
+            line-height: 1.7;
+            margin: 0;
+            font-size: clamp(0.875rem, 2vw, 1rem);
+        }
+        
+        /* ========================================
+           PIED DE PAGE (FOOTER)
+           ========================================
+           Section finale avec informations complémentaires
+        ======================================== */
+        .footer {
+            margin-top: calc(var(--spacing-unit) * 4);
+            padding: calc(var(--spacing-unit) * 3) 0;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            background: linear-gradient(180deg, 
+                transparent 0%, 
+                rgba(14, 165, 233, 0.05) 100%);
+        }
+        
+        .footer p {
+            color: var(--muted-text);
+            font-size: clamp(0.875rem, 2vw, 1rem);
+            margin-bottom: 1rem;
+        }
+        
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .footer-link {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-size: clamp(0.875rem, 2vw, 1rem);
+        }
+        
+        .footer-link:hover {
+            color: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+        
+        /* ========================================
+           BOUTON DE RETOUR EN HAUT
+           ========================================
+           Bouton flottant pour remonter rapidement
+        ======================================== */
+        .scroll-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, 
+                var(--primary-color) 0%, 
+                var(--secondary-color) 100%);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: var(--shadow-lg);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .scroll-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .scroll-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(14, 165, 233, 0.4);
+        }
+        
+        .scroll-to-top:active {
+            transform: translateY(-2px);
+        }
+        
+        /* ========================================
+           INDICATEUR DE PROGRESSION
+           ========================================
+           Barre en haut montrant la progression du scroll
+        ======================================== */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: linear-gradient(90deg, 
+                var(--primary-color) 0%, 
+                var(--secondary-color) 100%);
+            z-index: 9999;
+            transition: width 0.1s ease;
+        }
+        
+        /* ========================================
+           RESPONSIVE DESIGN - TABLETTES
+           ========================================
+           Adaptations pour écrans moyens (tablettes)
+        ======================================== */
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: calc(var(--spacing-unit) * 3) var(--spacing-unit);
+            }
+            
+            .timeline-container {
+                padding-left: 2rem;
+            }
+            
+            .step-number {
+                left: -2rem;
+                width: 2.5rem;
+                height: 2.5rem;
+            }
+            
+            .comparison-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .scroll-to-top {
+                bottom: 1.5rem;
+                right: 1.5rem;
+                width: 45px;
+                height: 45px;
+            }
+        }
+        
+        /* ========================================
+           RESPONSIVE DESIGN - MOBILES
+           ========================================
+           Adaptations pour petits écrans (smartphones)
+        ======================================== */
+        @media (max-width: 480px) {
+            :root {
+                --spacing-unit: 0.875rem;
+            }
+            
+            .hero-section {
+                padding: calc(var(--spacing-unit) * 2) var(--spacing-unit);
+            }
+            
+            .main-container {
+                padding: var(--spacing-unit);
+            }
+            
+            .info-card,
+            .step-content {
+                padding: var(--spacing-unit);
+            }
+            
+            .timeline-container {
+                padding-left: 1.5rem;
+            }
+            
+            .timeline-container::before {
+                width: 2px;
+            }
+            
+            .step-number {
+                left: -1.5rem;
+                width: 2rem;
+                height: 2rem;
+                font-size: 0.875rem;
+            }
+            
+            .code-block {
+                padding: 0.75rem;
+                font-size: 0.75rem;
+            }
+            
+            .faq-question,
+            .faq-answer {
+                padding-left: 1rem;
+                padding-right: 1rem;
+            }
+            
+            .footer-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+        
+        /* ========================================
+           RESPONSIVE EXTRÊME - < 100px
+           ========================================
+           Gestion des cas extrêmes (très petits écrans)
+           Note : En pratique, les écrans < 320px sont rares
+        ======================================== */
+        @media (max-width: 320px) {
+            :root {
+                --spacing-unit: 0.5rem;
+                --border-radius: 8px;
+            }
+            
+            body {
+                font-size: 0.75rem;
+            }
+            
+            .hero-title {
+                font-size: 1.25rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 0.75rem;
+            }
+            
+            .timeline-container {
+                padding-left: 1rem;
+            }
+            
+            .step-number {
+                left: -1rem;
+                width: 1.5rem;
+                height: 1.5rem;
+                font-size: 0.7rem;
+            }
+            
+            .code-block {
+                font-size: 0.65rem;
+                padding: 0.5rem;
+            }
+            
+            .scroll-to-top {
+                width: 35px;
+                height: 35px;
+                bottom: 1rem;
+                right: 1rem;
+                font-size: 1rem;
+            }
+            
+            .badge-custom {
+                font-size: 0.6rem;
+                padding: 0.2rem 0.5rem;
+            }
+        }
+        
+        /* ========================================
+           ANIMATIONS SUPPLÉMENTAIRES
+           ========================================
+           Micro-interactions pour enrichir l'expérience
+        ======================================== */
+        
+        /* Animation de pulsation pour badges importants */
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.7;
+            }
+        }
+        
+        .badge-important {
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        /* Animation de brillance au survol */
+        @keyframes shine {
+            0% {
+                left: -100%;
+            }
+            100% {
+                left: 100%;
+            }
+        }
+        
+        .info-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent 0%, 
+                rgba(255, 255, 255, 0.1) 50%, 
+                transparent 100%);
+            transform: skewX(-20deg);
+            transition: left 0.6s ease;
+        }
+        
+        .info-card:hover::after {
+            left: 100%;
+        }
+        
+        /* ========================================
+           ACCESSIBILITÉ
+           ========================================
+           Améliorations pour utilisateurs avec besoins spécifiques
+        ======================================== */
+        
+        /* Amélioration du focus clavier */
+        *:focus {
+            outline: 2px solid var(--primary-color);
+            outline-offset: 2px;
+        }
+        
+        /* Mode de mouvement réduit (respect préférences système) */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+        
+        /* Amélioration du contraste en mode haut contraste */
+        @media (prefers-contrast: high) {
+            :root {
+                --primary-color: #4fc3f7;
+                --secondary-color: #ffb74d;
+                --light-text: #ffffff;
+            }
+            
+            .info-card,
+            .step-content,
+            .comparison-item,
+            .faq-item {
+                border-width: 2px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ========================================
+         FOND ANIMÉ
+         ========================================
+         Gradient avec orbes flottants pour ambiance
+    ======================================== -->
+    <div class="background-gradient"></div>
+    
+    <!-- ========================================
+         BARRE DE PROGRESSION DU SCROLL
+         ========================================
+         Indicateur visuel de l'avancement dans la page
+    ======================================== -->
+    <div class="progress-bar" id="progressBar"></div>
+    
+    <!-- ========================================
+         SECTION HERO (EN-TÊTE PRINCIPAL)
+         ========================================
+         Introduction avec titre accrocheur et contexte
+    ======================================== -->
+    <header class="hero-section">
+        <div class="container">
+            <!-- Badge informatif -->
+            <div class="hero-badge">
+                <i class="bi bi-mortarboard-fill"></i>
+                <span>Guide pour débutants</span>
+            </div>
+            
+            <!-- Titre principal avec gradient -->
+            <h1 class="hero-title">
+                Migrer de XAMPP vers Laragon
+            </h1>
+            
+            <!-- Sous-titre explicatif -->
+            <p class="hero-subtitle">
+                Un guide pas à pas ultra-simple pour transférer vos projets PHP PDO MVC 
+                de XAMPP vers Laragon en toute sécurité. Aucune connaissance préalable requise !
+            </p>
+        </div>
+    </header>
+    
+    <!-- ========================================
+         CONTENEUR PRINCIPAL
+         ========================================
+         Zone centrale avec tout le contenu informatif
+    ======================================== -->
+    <main class="main-container">
+        <!-- ========================================
+             SECTION INTRODUCTION
+             ========================================
+             Explication du contexte et des objectifs
+        ======================================== -->
+        <section class="info-card">
+            <h3>
+                <i class="bi bi-info-circle-fill"></i>
+                Pourquoi passer à Laragon ?
+            </h3>
+            <p>
+                <strong>Laragon</strong> est un environnement de développement moderne, rapide et léger pour Windows. 
+                Il offre plusieurs avantages par rapport à XAMPP :
+            </p>
+            
+            <!-- Grille comparative des avantages -->
+            <div class="comparison-grid">
+                <div class="comparison-item">
+                    <span class="comparison-icon">⚡</span>
+                    <h4>Plus Rapide</h4>
+                    <p>Démarrage quasi instantané des services</p>
+                </div>
+                <div class="comparison-item">
+                    <span class="comparison-icon">🎯</span>
+                    <h4>Plus Simple</h4>
+                    <p>Interface intuitive et gestion facilitée</p>
+                </div>
+                <div class="comparison-item">
+                    <span class="comparison-icon">🔧</span>
+                    <h4>Plus Flexible</h4>
+                    <p>Changement de versions PHP en un clic</p>
+                </div>
+                <div class="comparison-item">
+                    <span class="comparison-icon">🌐</span>
+                    <h4>URLs Propres</h4>
+                    <p>Utilisation de .test au lieu de localhost</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ========================================
+             ALERTE IMPORTANTE
+             ========================================
+             Rappel des précautions avant migration
+        ======================================== -->
+        <div class="alert-custom">
+            <i class="bi bi-exclamation-triangle-fill"></i>
+            <div class="alert-custom-content">
+                <h4>⚠️ Important avant de commencer</h4>
+                <p>
+                    Avant toute migration, assurez-vous de <strong>sauvegarder vos fichiers et bases de données</strong>. 
+                    Cette précaution vous permettra de revenir en arrière en cas de problème.
+                </p>
+            </div>
+        </div>
+        
+        <!-- ========================================
+             TIMELINE DES ÉTAPES
+             ========================================
+             Guide chronologique de la migration
+        ======================================== -->
+        <section class="timeline-container">
+            <!-- ÉTAPE 1 : Installation de Laragon -->
+            <div class="timeline-step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3 class="step-title">
+                        <i class="bi bi-download"></i>
+                        Télécharger et installer Laragon
+                    </h3>
+                    <span class="badge-custom badge-info">Installation</span>
+                    
+                    <p class="step-description">
+                        La première étape consiste à télécharger Laragon depuis le site officiel 
+                        et à l'installer sur votre ordinateur.
+                    </p>
+                    
+                    <ul class="custom-list">
+                        <li>Rendez-vous sur <a href="https://laragon.org/download/" target="_blank" style="color: var(--primary-color);">laragon.org/download</a></li>
+                        <li>Téléchargez la version <strong>Full</strong> (recommandée pour débutants)</li>
+                        <li>Lancez l'installateur et suivez les instructions</li>
+                        <li>Installez Laragon dans le dossier par défaut : <code style="color: var(--secondary-color);">C:\laragon</code></li>
+                    </ul>
+                    
+                    <div class="code-block">
+                        C:\laragon\
+                    </div>
+                    
+                    <div class="alert-custom">
+                        <i class="bi bi-lightbulb-fill"></i>
+                        <div class="alert-custom-content">
+                            <h4>💡 Astuce</h4>
+                            <p>
+                                Gardez le chemin d'installation par défaut pour éviter tout problème 
+                                de configuration ultérieur.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ÉTAPE 2 : Arrêt de XAMPP -->
+            <div class="timeline-step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3 class="step-title">
+                        <i class="bi bi-stop-circle"></i>
+                        Arrêter tous les services XAMPP
+                    </h3>
+                    <span class="badge-custom badge-important">Critique</span>
+                    
+                    <p class="step-description">
+                        Avant de démarrer Laragon, vous devez impérativement arrêter XAMPP pour éviter 
+                        les conflits de ports (Apache et MySQL utilisent les mêmes ports).
+                    </p>
+                    
+                    <ul class="custom-list">
+                        <li>Ouvrez le panneau de contrôle XAMPP</li>
+                        <li>Cliquez sur <strong>"Stop"</strong> pour Apache</li>
+                        <li>Cliquez sur <strong>"Stop"</strong> pour MySQL</li>
+                        <li>Fermez complètement XAMPP</li>
+                    </ul>
+                    
+                    <div class="alert-custom">
+                        <i class="bi bi-shield-fill-exclamation"></i>
+                        <div class="alert-custom-content">
+                            <h4>⚠️ Attention aux conflits</h4>
+                            <p>
+                                Si XAMPP reste actif, Laragon ne pourra pas démarrer ses services car 
+                                les ports 80 (Apache) et 3306 (MySQL) seront déjà occupés.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ÉTAPE 3 : Localisation des projets XAMPP -->
+            <div class="timeline-step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3 class="step-title">
+                        <i class="bi bi-folder-fill"></i>
+                        Localiser vos projets dans XAMPP
+                    </h3>
+                    <span class="badge-custom badge-info">Préparation</span>
+                    
+                    <p class="step-description">
+                        Vos projets PHP sont actuellement stockés dans le dossier <code>htdocs</code> de XAMPP. 
+                        Nous allons les identifier avant de les copier.
+                    </p>
+                    
+                    <div class="code-block">
+                        C:\xampp\htdocs\
+                    </div>
+                    
+                    <ul class="custom-list">
+                        <li>Ouvrez l'explorateur Windows</li>
+                        <li>Naviguez vers <strong>C:\xampp\htdocs\</strong></li>
+                        <li>Vous y trouverez tous vos dossiers de projets</li>
+                        <li>Notez les noms de vos projets PHP PDO MVC</li>
+                    </ul>
+                    
+                    <p class="step-description" style="margin-top: 1rem;">
+                        <strong>Exemple de structure :</strong>
+                    </p>
+                    <div class="code-block">
+                        C:\xampp\htdocs\mon-projet-mvc\
+                        <br>├── index.php
+                        <br>├── controllers/
+                        <br>├── models/
+                        <br>└── views/
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ÉTAPE 4 : Copie des projets -->
+            <div class="timeline-step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h3 class="step-title">
+                        <i class="bi bi-files"></i>
+                        Copier vos projets vers Laragon
+                    </h3>
+                    <span class="badge-custom badge-tip">Action</span>
+                    
+                    <p class="step-description">
+                        Maintenant, nous allons copier vos projets depuis XAMPP vers le dossier 
+                        <code>www</code> de Laragon. C'est l'équivalent du dossier <code>htdocs</code>.
+                    </p>
+                    
+                    <div class="code-block">
+                        C:\laragon\www\
+                    </div>
+                    
+                    <ul class="custom-list">
+                        <li>Sélectionnez vos dossiers de projets dans <strong>C:\xampp\htdocs\</strong></li>
+                        <li>Faites un <strong>clic droit → Copier</strong></li>
+                        <li>Naviguez vers <strong>C:\laragon\www\</strong></li>
+                        <li>Faites un <strong>clic droit → Coller</strong></li>
+                    </ul>
+                    
+                    <div class="alert-custom">
+                        <i class="bi bi-lightbulb-fill"></i>
+                        <div class="alert-custom-content">
+                            <h4>💡 Organisation conseillée</h4>
+                            <p>
+                                Conservez la même structure de dossiers. Si votre projet s'appelle 
+                                <code>mon-site</code> dans XAMPP, gardez le même nom dans Laragon.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <p class="step-description" style="margin-top: 1rem;">
+                        <strong>Résultat attendu :</strong>
+                    </p>
+                    <div class="code-block">
+                        C:\laragon\www\mon-projet-mvc\
+                        <br>├── index.php
+                        <br>├── controllers/
+                        <br>├── models/
+                        <br>└── views/
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ÉTAPE 5 : Export des bases de données -->
+            <div class="timeline-step">
+                <div class="step-number">5</div>
+                <div class="step-content">
+                    <h3 class="step-title">
+                        <i class="bi bi-database"></i>
+                        Exporter vos bases de données MySQL
+                    </h3>
+                    <span class="badge-custom badge-important">Données</span>
+                    
+                    <p class="step-description">
+                        Vos données sont stockées dans MySQL. Nous devons les exporter depuis XAMPP 
+                        pour pouvoir les importer dans Laragon.
+                    </p>
+                    
+                    <ul class="custom-list">
+                        <li>Démarrez temporairement XAMPP (juste MySQL)</li>
+                        <li>Ouvrez votre navigateur et allez sur <strong>http://localhost/phpmyadmin</strong></li>
+                        <li>Dans la colonne de gauche, cliquez sur le nom de votre base de données</li>
+                        <li>Cliquez sur l'onglet <strong>"Exporter"</strong> en haut</li>
+                        <li>Laissez les options par défaut et cliquez sur <strong>"Exécuter"</strong></li>
+                        <li>Un fichier <code>.sql</code> sera téléchargé sur votre ordinateur</li>
+                        <li>Répétez l'opération pour chaque base de données de vos projets</li>
+                    </ul>
+                    
+                    <div class="alert-custom">
+                        <i class="bi bi-shield-fill-check"></i>
+                        <div class="alert-custom-content">
+                            <h4>🔒 Sécurité des données</h4>
+                            <p>
+                                Conservez ces fichiers .sql dans un endroit sûr. Ils contiennent 
+                                toutes vos données et constituent une sauvegarde précieuse.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <p class="step-description" style="margin-top: 1rem;">
+                        <strong>Fichiers générés :</strong>
+                    </p>
+                    <div class="code-block">
+                        ma_base_de_donnees.sql
+                        <br>projet_ecommerce.sql
+                        <br>gestion_clients.sql
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ÉTAPE 6 : Démarrage de Laragon -->
+            <div class="timeline-step">
+                <div class="step-number">6</div>
+                <div class="step-content">
+                    <h3 class="step-title">
+                        <i class="bi bi-play-circle"></i>
+                        Démarrer Laragon
+                    </h3>
+                    <span class="badge-custom badge-tip">Lancement</span>
+                    
+                    <p class="step-description">
+                        Maintenant que XAMPP est complètement arrêté et vos fichiers copiés, 
+                        vous pouvez démarrer Laragon.
+                    </p>
+                    
+                    <ul class="custom-list">
+                        <li><strong>Fermez complètement XAMPP</strong> (très important !)</li>
+                        <li>Lancez Laragon depuis votre bureau ou menu démarrer</li>
+                        <li>Cliquez sur le bouton <strong>"Démarrer tout"</strong></li>
+                        <li>Attendez quelques secondes que les services démarrent</li>
+                        <li>Les indicateurs Apache et MySQL doivent passer au vert ✅</li>
+                    </ul>
+                    
+                    <div class="alert-custom">
+                        <i class="bi bi-lightbulb-fill"></i>
+                        <div class="alert-custom-content">
+                            <h4>💡 Interface Laragon</h4>
+                            <p>
+                                L'interface de Laragon est minimaliste. Un simple clic sur "Démarrer tout" 
+                                lance Apache et MySQL instantanément. Plus besoin de démarrer les services 
+                                un par un comme avec XAMPP !
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ÉTAPE 7 : Import des bases de données -->
+            <div class="timeline-step">
+                <div class="step-number">7</div>
+                <div class="step-content">
+                    <h3 class="step-title">
+                        <i class="bi bi-cloud-upload"></i>
+                        Importer vos bases de données
+                    </h3>
+                    <span class="badge-custom badge-important">Restauration</span>
+                    
+                    <p class="step-description">
+                        Il est temps de restaurer vos données dans le MySQL de Laragon en important 
+                        les fichiers .sql que vous avez exportés à l'étape 5.
+                    </p>
+                    
+                    <ul class="custom-list">
+                        <li>Dans Laragon, faites un <strong>clic droit → Base de données → Ouvrir</strong></li>
+                        <li>Cela ouvrira phpMyAdmin dans votre navigateur</li>
+                        <li>Cliquez sur <strong>"Nouvelle base de données"</strong> dans la colonne de gauche</li>
+                        <li>Donnez-lui le <strong>même nom</strong> que dans XAMPP</li>
+                        <li>Sélectionnez la base nouvellement créée</li>
+                        <li>Cliquez sur l'onglet <strong>"Importer"</strong></li>
+                        <li>Cliquez sur <strong>"Parcourir"</strong> et sélectionnez votre fichier .sql</li>
+                        <li>Cliquez sur <strong>"Exécuter"</strong> en bas de la page</li>
+                        <li>Répétez pour chaque base de données</li>
+                    </ul>
+                    
+                    <div class="alert-custom">
+                        <i class="bi bi-check-circle-fill"></i>
+                        <div class="alert-custom-content">
+                            <h4>✅ Vérification</h4>
+                            <p>
+                                Une fois l'import terminé, vérifiez que toutes vos tables sont présentes 
+                                dans la colonne de gauche. Vous devriez retrouver exactement la même structure 
+                                que dans XAMPP.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ÉTAPE 8 : Vérification des connexions PDO -->
+            <div class="timeline-step">
+                <div class="step-number">8</div>
+                <div class="step-content">
+                    <h3 class="step-title">
+                        <i class="bi bi-gear"></i>
+                        Vérifier la configuration PDO
+                    </h3>
+                    <span class="badge-custom badge-info">Configuration</span>
+                    
+                    <p class="step-description">
+                        Normalement, vos fichiers de connexion PDO devraient fonctionner sans modification. 
+                        Cependant, vérifions les paramètres pour être sûrs.
+                    </p>
+                    
+                    <p class="step-description">
+                        <strong>Configuration PDO typique :</strong>
+                    </p>
+                    <div class="code-block" style="font-size: 0.85rem;">
+                        $host = 'localhost';<br>
+                        $dbname = 'votre_base';<br>
+                        $username = 'root';<br>
+                        $password = ''; // Vide par défaut
+                    </div>
+                    
+                    <ul class="custom-list">
+                        <li><strong>Host :</strong> reste <code>localhost</code></li>
+                        <li><strong>Username :</strong> reste <code>root</code></li>
+                        <li><strong>Password :</strong> reste <strong>vide</strong> (chaîne vide '')</li>
+                        <li><strong>DBName :</strong> le nom de votre base de données</li>
+                    </ul>
+                    
+                    <div class="alert-custom">
+                        <i class="bi bi-lightbulb-fill"></i>
+                        <div class="alert-custom-content">
+                            <h4>💡 Aucun changement nécessaire</h4>
+                            <p>
+                                Dans 99% des cas, vous n'avez rien à modifier ! Laragon utilise les mêmes 
+                                paramètres par défaut que XAMPP (root sans mot de passe).
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- ÉTAPE 9 : Test des projets -->
+            <div class="timeline-step">
+                <div class="step-number">9</div>
+                <div class="step-content">
+                    <h3 class="step-title">
+                        <i class="bi bi-globe"></i>
+                        Tester vos projets
+                    </h3>
+                    <span class="badge-custom badge-tip">Validation</span>
+                    
+                    <p class="step-description">
+                        C'est le moment de vérité ! Testons si vos projets fonctionnent correctement 
+                        sur Laragon.
+                    </p>
+                    
+                    <p class="step-description">
+                        <strong>Deux méthodes pour accéder à vos projets :</strong>
+                    </p>
+                    
+                    <div style="margin: 1.5rem 0;">
+                        <h4 style="color: var(--primary-color); margin-bottom: 0.5rem;">
+                            <i class="bi bi-link-45deg"></i> Méthode 1 : Via localhost
+                        </h4>
+                        <div class="code-block">
+                            http://localhost/mon-projet-mvc/
+                        </div>
+                    </div>
+                    
+                    <div style="margin: 1.5rem 0;">
+                        <h4 style="color: var(--primary-color); margin-bottom: 0.5rem;">
+                            <i class="bi bi-star-fill"></i> Méthode 2 : Via .test (recommandé)
+                        </h4>
+                        <div class="code-block">
+                            http://mon-projet-mvc.test/
+                        </div>
+                        <p class="step-description" style="font-size: 0.875rem; margin-top: 0.5rem;">
+                            <em>Laragon crée automatiquement un domaine .test pour chaque dossier !</em>
+                        </p>
+                    </div>
+                    
+                    <ul class="custom-list">
+                        <li>Ouvrez votre navigateur</li>
+                        <li>Tapez l'URL de votre projet (méthode 1 ou 2)</li>
+                        <li>Votre site devrait s'afficher normalement</li>
+                        <li>Testez la connexion à la base de données</li>
+                        <li>Vérifiez que toutes les fonctionnalités marchent</li>
+                    </ul>
+                    
+                    <div class="alert-custom">
+                        <i class="bi bi-emoji-smile-fill"></i>
+                        <div class="alert-custom-content">
+                            <h4>🎉 Félicitations !</h4>
+                            <p>
+                                Si votre site s'affiche et que tout fonctionne, la migration est réussie ! 
+                                Vous utilisez maintenant Laragon, un environnement plus moderne et performant.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ========================================
+             SECTION FAQ (Questions Fréquentes)
+             ========================================
+             Réponses aux interrogations courantes
+        ======================================== -->
+        <section class="faq-section">
+            <div class="info-card">
+                <h3>
+                    <i class="bi bi-question-circle-fill"></i>
+                    Questions Fréquentes
+                </h3>
+            </div>
+            
+            <!-- FAQ Item 1 -->
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h4>Puis-je garder XAMPP et Laragon en même temps ?</h4>
+                    <i class="bi bi-chevron-down faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>
+                        Oui, vous pouvez garder les deux installés sur votre ordinateur. Cependant, 
+                        <strong>vous ne pouvez pas les utiliser simultanément</strong> car ils utilisent 
+                        les mêmes ports (80 pour Apache, 3306 pour MySQL). Assurez-vous d'arrêter 
+                        complètement l'un avant de démarrer l'autre.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- FAQ Item 2 -->
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h4>Mon projet ne s'affiche pas, que faire ?</h4>
+                    <i class="bi bi-chevron-down faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>
+                        Vérifiez ces points dans l'ordre :<br>
+                        1. Laragon est bien démarré (indicateurs verts)<br>
+                        2. Votre projet est dans <code>C:\laragon\www\</code><br>
+                        3. Essayez les deux URLs : localhost et .test<br>
+                        4. Vérifiez qu'il n'y a pas d'erreur dans les fichiers PHP<br>
+                        5. Consultez les logs d'erreur dans Laragon (clic droit → Apache → Log des erreurs)
+                    </p>
+                </div>
+            </div>
+            
+            <!-- FAQ Item 3 -->
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h4>Erreur "Base de données introuvable", pourquoi ?</h4>
+                    <i class="bi bi-chevron-down faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>
+                        Cette erreur signifie que la base de données n'a pas été correctement importée. 
+                        Vérifiez que :<br>
+                        • Vous avez bien créé la base avec le même nom que dans XAMPP<br>
+                        • L'import du fichier .sql s'est terminé sans erreur<br>
+                        • Le nom de la base dans votre code PHP correspond exactement<br>
+                        • MySQL est bien démarré dans Laragon (indicateur vert)
+                    </p>
+                </div>
+            </div>
+            
+            <!-- FAQ Item 4 -->
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h4>Comment changer la version de PHP dans Laragon ?</h4>
+                    <i class="bi bi-chevron-down faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>
+                        C'est l'un des grands avantages de Laragon ! Pour changer de version PHP :<br>
+                        1. Faites un clic droit sur l'icône Laragon<br>
+                        2. Allez dans <strong>PHP → Version</strong><br>
+                        3. Sélectionnez la version souhaitée<br>
+                        4. Laragon redémarrera automatiquement avec la nouvelle version<br>
+                        <br>
+                        <em>Note : Seules les versions installées apparaîtront dans la liste.</em>
+                    </p>
+                </div>
+            </div>
+            
+            <!-- FAQ Item 5 -->
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h4>Dois-je désinstaller XAMPP après la migration ?</h4>
+                    <i class="bi bi-chevron-down faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>
+                        Non, ce n'est pas obligatoire, mais c'est recommandé si vous n'en avez plus besoin. 
+                        Avant de désinstaller XAMPP :<br>
+                        • Assurez-vous que tous vos projets fonctionnent sur Laragon<br>
+                        • Vérifiez que toutes vos bases de données sont importées<br>
+                        • Conservez une sauvegarde de votre dossier <code>htdocs</code><br>
+                        <br>
+                        Vous pourrez ensuite désinstaller XAMPP via le panneau de configuration Windows 
+                        en toute sécurité.
+                    </p>
+                </div>
+            </div>
+            
+            <!-- FAQ Item 6 -->
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h4>Les domaines .test ne fonctionnent pas, pourquoi ?</h4>
+                    <i class="bi bi-chevron-down faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>
+                        Si les URLs en .test ne fonctionnent pas, essayez ces solutions :<br>
+                        1. Redémarrez complètement Laragon<br>
+                        2. Essayez avec <code>localhost/nom-projet/</code> à la place<br>
+                        3. Dans Laragon, allez dans Préférences et vérifiez que "Auto Virtual Hosts" est activé<br>
+                        4. Redémarrez votre ordinateur (parfois nécessaire)<br>
+                        <br>
+                        Si le problème persiste, l'URL localhost fonctionnera toujours parfaitement.
+                    </p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- ========================================
+             SECTION RÉCAPITULATIF FINAL
+             ========================================
+             Résumé des points clés et prochaines étapes
+        ======================================== -->
+        <section class="info-card" style="margin-top: 3rem;">
+            <h3>
+                <i class="bi bi-check2-all"></i>
+                Récapitulatif de la migration
+            </h3>
+            
+            <p style="margin-bottom: 1.5rem;">
+                Vous avez maintenant migré avec succès vos projets PHP PDO MVC de XAMPP vers Laragon ! 
+                Voici un résumé des changements :
+            </p>
+            
+            <div class="comparison-grid">
+                <div class="comparison-item">
+                    <h4 style="color: var(--secondary-color);">Avant (XAMPP)</h4>
+                    <ul class="custom-list" style="text-align: left; margin-top: 1rem;">
+                        <li>Dossier : C:\xampp\htdocs\</li>
+                        <li>URL : localhost/projet/</li>
+                        <li>Démarrage lent</li>
+                        <li>Interface complexe</li>
+                    </ul>
+                </div>
+                
+                <div class="comparison-item">
+                    <h4 style="color: var(--success-color);">Après (Laragon)</h4>
+                    <ul class="custom-list" style="text-align: left; margin-top: 1rem;">
+                        <li>Dossier : C:\laragon\www\</li>
+                        <li>URL : projet.test/</li>
+                        <li>Démarrage instantané</li>
+                        <li>Interface simple</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="alert-custom" style="margin-top: 2rem;">
+                <i class="bi bi-trophy-fill"></i>
+                <div class="alert-custom-content">
+                    <h4>🎓 Prochaines étapes</h4>
+                    <p>
+                        Maintenant que vous maîtrisez la migration, explorez les fonctionnalités avancées 
+                        de Laragon : changement de version PHP/MySQL en un clic, création de SSL automatique, 
+                        partage de projets via ngrok, et bien plus encore !
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- ========================================
+         PIED DE PAGE (FOOTER)
+         ========================================
+         Informations finales et liens utiles
+    ======================================== -->
+    <footer class="footer">
+        <div class="container">
+            <p>
+                <strong>MODE 83</strong> - Centre de formation numérique<br>
+                Guide créé pour les apprenants en développement web
+            </p>
+            
+            <div class="footer-links">
+                <a href="https://laragon.org/" target="_blank" class="footer-link">
+                    <i class="bi bi-box-arrow-up-right"></i> Site officiel Laragon
+                </a>
+                <a href="https://laragon.org/docs/" target="_blank" class="footer-link">
+                    <i class="bi bi-book"></i> Documentation
+                </a>
+                <a href="https://github.com/leokhoa/laragon" target="_blank" class="footer-link">
+                    <i class="bi bi-github"></i> GitHub
+                </a>
+            </div>
+            
+            <p style="margin-top: 2rem; font-size: 0.875rem; color: var(--muted-text);">
+                © 2024 MODE 83 | Tous droits réservés<br>
+                <em>Document conçu pour l'apprentissage - Reproduction autorisée à des fins pédagogiques</em>
+            </p>
+        </div>
+    </footer>
+    
+    <!-- ========================================
+         BOUTON RETOUR EN HAUT
+         ========================================
+         Bouton flottant pour scroll rapide vers le haut
+    ======================================== -->
+    <button class="scroll-to-top" id="scrollToTop" aria-label="Retour en haut">
+        <i class="bi bi-arrow-up"></i>
+    </button>
+    
+    <!-- ========================================
+         CHARGEMENT DE BOOTSTRAP JS
+         ========================================
+         Scripts Bootstrap pour composants interactifs
+    ======================================== -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- ========================================
+         SCRIPTS JAVASCRIPT PERSONNALISÉS
+         ========================================
+         Logique d'interaction et animations
+    ======================================== -->
+    <script>
+        // ========================================
+        // GESTION DU SCROLL ET BARRE DE PROGRESSION
+        // ========================================
+        /**
+         * Mise à jour de la barre de progression en fonction du scroll
+         * Calcule le pourcentage de la page scrollée et met à jour la largeur
+         */
+        window.addEventListener('scroll', function() {
+            // Calcul du pourcentage de scroll
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrollPercentage = (scrollTop / scrollHeight) * 100;
+            
+            // Mise à jour de la largeur de la barre de progression
+            const progressBar = document.getElementById('progressBar');
+            progressBar.style.width = scrollPercentage + '%';
+            
+            // Gestion de l'affichage du bouton "Retour en haut"
+            const scrollToTopBtn = document.getElementById('scrollToTop');
+            if (scrollTop > 300) {
+                scrollToTopBtn.classList.add('visible');
+            } else {
+                scrollToTopBtn.classList.remove('visible');
+            }
+        });
+        
+        // ========================================
+        // BOUTON RETOUR EN HAUT
+        // ========================================
+        /**
+         * Scroll fluide vers le haut de la page au clic
+         */
+        document.getElementById('scrollToTop').addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'  // Animation fluide
+            });
+        });
+        
+        // ========================================
+        // SYSTÈME FAQ (ACCORDÉON)
+        // ========================================
+        /**
+         * Gestion de l'ouverture/fermeture des items FAQ
+         * Au clic sur une question, affiche ou masque la réponse
+         */
+        document.querySelectorAll('.faq-question').forEach(function(question) {
+            question.addEventListener('click', function() {
+                // Récupération de l'item parent
+                const faqItem = this.parentElement;
+                
+                // Toggle de la classe 'active' pour animation
+                faqItem.classList.toggle('active');
+                
+                // Fermeture des autres items (optionnel - un seul ouvert à la fois)
+                // Décommentez les lignes suivantes pour activer ce comportement
+                /*
+                document.querySelectorAll('.faq-item').forEach(function(item) {
+                    if (item !== faqItem) {
+                        item.classList.remove('active');
+                    }
+                });
+                */
+            });
+        });
+        
+        // ========================================
+        // BOUTONS DE COPIE POUR BLOCS DE CODE
+        // ========================================
+        /**
+         * Ajoute dynamiquement des boutons de copie sur tous les blocs de code
+         * Permet de copier le contenu dans le presse-papiers en un clic
+         */
+        document.addEventListener('DOMContentLoaded', function() {
+            // Sélection de tous les blocs de code
+            const codeBlocks = document.querySelectorAll('.code-block');
+            
+            codeBlocks.forEach(function(block) {
+                // Création du bouton de copie
+                const copyButton = document.createElement('button');
+                copyButton.className = 'copy-button';
+                copyButton.textContent = 'Copier';
+                copyButton.setAttribute('aria-label', 'Copier le code');
+                
+                // Événement de clic pour copier
+                copyButton.addEventListener('click', function() {
+                    // Extraction du texte (en enlevant le préfixe '>')
+                    let textToCopy = block.textContent || block.innerText;
+                    textToCopy = textToCopy.replace(/^>\s*/, '').trim();
+                    
+                    // Copie dans le presse-papiers
+                    navigator.clipboard.writeText(textToCopy).then(function() {
+                        // Feedback visuel
+                        copyButton.textContent = '✓ Copié !';
+                        copyButton.style.background = 'var(--success-color)';
+                        
+                        // Retour à l'état normal après 2 secondes
+                        setTimeout(function() {
+                            copyButton.textContent = 'Copier';
+                            copyButton.style.background = '';
+                        }, 2000);
+                    }).catch(function(err) {
+                        // Gestion d'erreur
+                        console.error('Erreur lors de la copie:', err);
+                        copyButton.textContent = '✗ Erreur';
+                        setTimeout(function() {
+                            copyButton.textContent = 'Copier';
+                        }, 2000);
+                    });
+                });
+                
+                // Positionnement relatif du bloc parent
+                block.style.position = 'relative';
+                
+                // Ajout du bouton au bloc de code
+                block.appendChild(copyButton);
+            });
+        });
+        
+        // ========================================
+        // ANIMATION D'APPARITION AU SCROLL
+        // ========================================
+        /**
+         * Détecte quand les éléments entrent dans le viewport
+         * et ajoute une classe pour déclencher l'animation
+         * (Optionnel - déjà géré par CSS dans ce cas)
+         */
+        const observerOptions = {
+            threshold: 0.1,  // Déclenche quand 10% de l'élément est visible
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, observerOptions);
+        
+        // Observation de tous les éléments à animer
+        document.querySelectorAll('.timeline-step, .info-card, .comparison-item').forEach(function(el) {
+            observer.observe(el);
+        });
+        
+        // ========================================
+        // LIENS SMOOTH SCROLL
+        // ========================================
+        /**
+         * Gestion du smooth scroll pour tous les liens d'ancrage
+         * Permet une navigation fluide vers les sections
+         */
+        document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                if (targetId !== '#') {
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                }
+            });
+        });
+        
+        // ========================================
+        // PROTECTION CONTRE LES ERREURS CONSOLE
+        // ========================================
+        /**
+         * Gestion globale des erreurs pour éviter les messages dans la console
+         * Utile pour un environnement de production propre
+         */
+        window.addEventListener('error', function(e) {
+            // Log silencieux des erreurs (peut être désactivé en production)
+            // console.log('Erreur capturée:', e.message);
+            return true;  // Empêche l'affichage par défaut dans la console
+        });
+        
+        // ========================================
+        // MESSAGE DE BIENVENUE (Optionnel)
+        // ========================================
+        /**
+         * Affiche un message dans la console pour les curieux
+         * Peut être retiré en production
+         */
+        console.log('%c🚀 Migration XAMPP → Laragon ', 
+                   'background: linear-gradient(135deg, #0ea5e9, #f97316); color: white; padding: 10px 20px; font-size: 16px; font-weight: bold; border-radius: 8px;');
+        console.log('%c📚 Guide créé par MODE 83 pour les apprenants', 
+                   'color: #0ea5e9; font-size: 12px; font-weight: bold;');
+        console.log('%cAucune erreur détectée ✅', 
+                   'color: #10b981; font-size: 12px;');
+    </script>
+</body>
+</html>

@@ -1,0 +1,214 @@
+<svg width="800" height="800" viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Gradients -->
+    <radialGradient id="bgGradient" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#764ba2;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#f093fb;stop-opacity:1" />
+    </radialGradient>
+    
+    <linearGradient id="codeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#4facfe;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#00f2fe;stop-opacity:1" />
+    </linearGradient>
+    
+    <linearGradient id="documentGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#43e97b;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#38f9d7;stop-opacity:1" />
+    </linearGradient>
+    
+    <linearGradient id="laptopGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f093fb;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#f5576c;stop-opacity:1" />
+    </linearGradient>
+    
+    <linearGradient id="diplomeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ffd89b;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#19547b;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- Filtres -->
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    
+    <filter id="shadow">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-opacity="0.3"/>
+    </filter>
+    
+    <!-- Animation -->
+    <animateTransform id="rotate" attributeName="transform" attributeType="XML" type="rotate" from="0 400 400" to="360 400 400" dur="60s" repeatCount="indefinite"/>
+  </defs>
+  
+  <!-- Fond circulaire principal -->
+  <circle cx="400" cy="400" r="390" fill="url(#bgGradient)" filter="url(#shadow)"/>
+  
+  <!-- Cercle intérieur pour effet de profondeur -->
+  <circle cx="400" cy="400" r="360" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="2" opacity="0.5"/>
+  <circle cx="400" cy="400" r="340" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="2" opacity="0.5"/>
+  
+  <!-- Particules décoratives en rotation -->
+  <g opacity="0.6">
+    <circle cx="400" cy="100" r="8" fill="#ffffff">
+      <animateTransform attributeName="transform" attributeType="XML" type="rotate" from="0 400 400" to="360 400 400" dur="30s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="700" cy="400" r="6" fill="#ffffff">
+      <animateTransform attributeName="transform" attributeType="XML" type="rotate" from="0 400 400" to="360 400 400" dur="40s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="400" cy="700" r="10" fill="#ffffff">
+      <animateTransform attributeName="transform" attributeType="XML" type="rotate" from="0 400 400" to="360 400 400" dur="35s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="100" cy="400" r="7" fill="#ffffff">
+      <animateTransform attributeName="transform" attributeType="XML" type="rotate" from="0 400 400" to="360 400 400" dur="45s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  
+  <!-- Icône Laptop (Développement) -->
+  <g transform="translate(180, 150)" filter="url(#glow)">
+    <rect x="0" y="20" width="160" height="100" rx="8" fill="url(#laptopGradient)" opacity="0.9"/>
+    <rect x="10" y="30" width="140" height="80" fill="#1e293b"/>
+    <!-- Écran avec code -->
+    <text x="20" y="50" font-family="monospace" font-size="10" fill="#4facfe">&lt;html&gt;</text>
+    <text x="20" y="65" font-family="monospace" font-size="10" fill="#43e97b">&lt;body&gt;</text>
+    <text x="30" y="80" font-family="monospace" font-size="10" fill="#f093fb">&lt;div&gt;</text>
+    <text x="30" y="95" font-family="monospace" font-size="10" fill="#ffd89b">DWWM</text>
+    <!-- Base du laptop -->
+    <rect x="-10" y="120" width="180" height="8" rx="4" fill="url(#laptopGradient)" opacity="0.9"/>
+  </g>
+  
+  <!-- Icône Document/Dossier -->
+  <g transform="translate(460, 150)" filter="url(#glow)">
+    <rect x="0" y="0" width="120" height="140" rx="8" fill="url(#documentGradient)" opacity="0.9"/>
+    <rect x="10" y="10" width="100" height="120" rx="4" fill="rgba(255,255,255,0.9)"/>
+    <!-- Lignes de texte -->
+    <line x1="20" y1="25" x2="100" y2="25" stroke="#667eea" stroke-width="3" stroke-linecap="round"/>
+    <line x1="20" y1="40" x2="90" y2="40" stroke="#764ba2" stroke-width="2" stroke-linecap="round"/>
+    <line x1="20" y1="55" x2="95" y2="55" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round"/>
+    <line x1="20" y1="70" x2="85" y2="70" stroke="#667eea" stroke-width="2" stroke-linecap="round"/>
+    <line x1="20" y1="85" x2="100" y2="85" stroke="#764ba2" stroke-width="2" stroke-linecap="round"/>
+    <line x1="20" y1="100" x2="80" y2="100" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round"/>
+    <line x1="20" y1="115" x2="90" y2="115" stroke="#667eea" stroke-width="2" stroke-linecap="round"/>
+    <!-- Coche de validation -->
+    <circle cx="95" cy="120" r="12" fill="#10b981"/>
+    <path d="M 88 120 L 92 125 L 102 113" stroke="white" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  
+  <!-- Icône Diplôme/Certification -->
+  <g transform="translate(230, 450)" filter="url(#glow)">
+    <rect x="0" y="0" width="180" height="130" rx="8" fill="url(#diplomeGradient)" opacity="0.95"/>
+    <rect x="10" y="10" width="160" height="110" rx="4" fill="rgba(255,255,255,0.95)"/>
+    <!-- Médaille/Badge -->
+    <circle cx="90" cy="40" r="22" fill="#f59e0b" stroke="#fbbf24" stroke-width="3"/>
+    <text x="90" y="47" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="white" text-anchor="middle">5</text>
+    <!-- Texte DWWM -->
+    <text x="90" y="75" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#1e293b" text-anchor="middle">DWWM</text>
+    <text x="90" y="92" font-family="Arial, sans-serif" font-size="10" fill="#64748b" text-anchor="middle">Développeur Web</text>
+    <text x="90" y="105" font-family="Arial, sans-serif" font-size="10" fill="#64748b" text-anchor="middle">&amp; Web Mobile</text>
+    <!-- Ruban décoratif -->
+    <path d="M 65 115 L 75 120 L 75 135 L 70 130 Z" fill="#ec4899"/>
+    <path d="M 115 115 L 105 120 L 105 135 L 110 130 Z" fill="#ec4899"/>
+  </g>
+  
+  <!-- Icône Projets/Code -->
+  <g transform="translate(450, 480)" filter="url(#glow)">
+    <rect x="0" y="0" width="140" height="100" rx="8" fill="url(#codeGradient)" opacity="0.9"/>
+    <rect x="8" y="8" width="124" height="84" fill="#1e293b" rx="4"/>
+    <!-- Symboles de code -->
+    <text x="20" y="30" font-family="monospace" font-size="14" fill="#4facfe" font-weight="bold">&lt;/&gt;</text>
+    <text x="60" y="30" font-family="monospace" font-size="14" fill="#43e97b" font-weight="bold">{ }</text>
+    <text x="95" y="30" font-family="monospace" font-size="14" fill="#f093fb" font-weight="bold">[ ]</text>
+    
+    <text x="20" y="50" font-family="monospace" font-size="10" fill="#00f2fe">function</text>
+    <text x="20" y="65" font-family="monospace" font-size="10" fill="#38f9d7">const</text>
+    <text x="65" y="65" font-family="monospace" font-size="10" fill="#ffd89b">=</text>
+    <text x="75" y="65" font-family="monospace" font-size="10" fill="#f5576c">"..."</text>
+    <text x="20" y="80" font-family="monospace" font-size="10" fill="#00f2fe">return</text>
+  </g>
+  
+  <!-- Centre - Logo DWWM 2025 -->
+  <g transform="translate(400, 400)">
+    <!-- Cercle central avec effet glassmorphism -->
+    <circle cx="0" cy="0" r="100" fill="rgba(255,255,255,0.2)" stroke="rgba(255,255,255,0.4)" stroke-width="3" filter="url(#glow)"/>
+    <circle cx="0" cy="0" r="90" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+    
+    <!-- Texte DWWM -->
+    <text x="0" y="-15" font-family="Arial, sans-serif" font-size="36" font-weight="bold" fill="white" text-anchor="middle" filter="url(#glow)">DWWM</text>
+    
+    <!-- Ligne séparatrice -->
+    <line x1="-50" y1="5" x2="50" y2="5" stroke="rgba(255,255,255,0.6)" stroke-width="2" stroke-linecap="round"/>
+    
+    <!-- Texte 2025 -->
+    <text x="0" y="35" font-family="Arial, sans-serif" font-size="32" font-weight="bold" fill="white" text-anchor="middle" filter="url(#glow)">2025</text>
+    
+    <!-- Badge RNCP -->
+    <g transform="translate(0, 65)">
+      <rect x="-45" y="-12" width="90" height="24" rx="12" fill="rgba(16, 185, 129, 0.3)" stroke="#10b981" stroke-width="2"/>
+      <text x="0" y="4" font-family="Arial, sans-serif" font-size="12" font-weight="bold" fill="white" text-anchor="middle">RNCP37674</text>
+    </g>
+  </g>
+  
+  <!-- Étoiles décoratives -->
+  <g opacity="0.8">
+    <!-- Étoile 1 -->
+    <path d="M 150 250 L 155 260 L 165 262 L 157 270 L 159 280 L 150 275 L 141 280 L 143 270 L 135 262 L 145 260 Z" fill="#fbbf24" filter="url(#glow)">
+      <animateTransform attributeName="transform" attributeType="XML" type="rotate" from="0 150 265" to="360 150 265" dur="20s" repeatCount="indefinite"/>
+    </path>
+    
+    <!-- Étoile 2 -->
+    <path d="M 650 520 L 655 530 L 665 532 L 657 540 L 659 550 L 650 545 L 641 550 L 643 540 L 635 532 L 645 530 Z" fill="#fbbf24" filter="url(#glow)">
+      <animateTransform attributeName="transform" attributeType="XML" type="rotate" from="0 650 535" to="360 650 535" dur="25s" repeatCount="indefinite"/>
+    </path>
+    
+    <!-- Étoile 3 -->
+    <path d="M 620 180 L 623 186 L 630 187 L 625 192 L 626 199 L 620 196 L 614 199 L 615 192 L 610 187 L 617 186 Z" fill="#ec4899" filter="url(#glow)">
+      <animateTransform attributeName="transform" attributeType="XML" type="rotate" from="0 620 189" to="360 620 189" dur="18s" repeatCount="indefinite"/>
+    </path>
+    
+    <!-- Étoile 4 -->
+    <path d="M 180 580 L 183 586 L 190 587 L 185 592 L 186 599 L 180 596 L 174 599 L 175 592 L 170 587 L 177 586 Z" fill="#ec4899" filter="url(#glow)">
+      <animateTransform attributeName="transform" attributeType="XML" type="rotate" from="0 180 589" to="360 180 589" dur="22s" repeatCount="indefinite"/>
+    </path>
+  </g>
+  
+  <!-- Bordure externe décorative -->
+  <circle cx="400" cy="400" r="390" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="4" stroke-dasharray="10 5" opacity="0.8">
+    <animateTransform attributeName="transform" attributeType="XML" type="rotate" from="0 400 400" to="360 400 400" dur="120s" repeatCount="indefinite"/>
+  </circle>
+  
+  <!-- Texte circulaire autour du badge -->
+  <defs>
+    <path id="circlePath" d="M 400,200 A 200,200 0 1,1 399,200"/>
+  </defs>
+  <text font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="rgba(255,255,255,0.8)" letter-spacing="8">
+    <textPath href="#circlePath" startOffset="5%">
+      TITRE PROFESSIONNEL • NIVEAU 5 • BAC+2 • MODE 83 • 
+    </textPath>
+    <animateTransform attributeName="transform" attributeType="XML" type="rotate" from="0 400 400" to="360 400 400" dur="50s" repeatCount="indefinite"/>
+  </text>
+  
+  <!-- Points lumineux animés -->
+  <g opacity="0.7">
+    <circle cx="300" cy="300" r="3" fill="#ffffff">
+      <animate attributeName="opacity" values="0.3;1;0.3" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="500" cy="300" r="3" fill="#ffffff">
+      <animate attributeName="opacity" values="0.3;1;0.3" dur="2.5s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="300" cy="500" r="3" fill="#ffffff">
+      <animate attributeName="opacity" values="0.3;1;0.3" dur="3s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="500" cy="500" r="3" fill="#ffffff">
+      <animate attributeName="opacity" values="0.3;1;0.3" dur="2.2s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  
+  <!-- Animation de pulsation sur le cercle central -->
+  <circle cx="400" cy="400" r="100" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2">
+    <animate attributeName="r" values="100;110;100" dur="3s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.4;0.2;0.4" dur="3s" repeatCount="indefinite"/>
+  </circle>
+</svg>
